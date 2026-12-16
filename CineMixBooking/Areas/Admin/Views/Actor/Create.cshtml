@@ -1,0 +1,10 @@
+@model ActorVM
+@{
+    ViewData["Title"] = "Create Actor";
+}
+<h1 class="page-title mb-4">Create Actor</h1>
+<partial name="_ActorForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

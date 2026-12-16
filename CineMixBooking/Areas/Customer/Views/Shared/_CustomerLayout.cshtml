@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CineMix</title>
+
+    <!-- Prevent sidebar flicker on page load -->
+    <script>
+        (function() {
+            if (window.innerWidth > 768 && localStorage.getItem('cinemix_sidebar_closed') === 'true') {
+                document.documentElement.classList.add('sidebar-is-closed');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Customer Custom CSS -->
+    <link rel="stylesheet" href="~/css/customer/customer.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var currentStatus = Context.Request.Query["status"].ToString();
+    }
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="app-container">
+        <!-- CUSTOMER SIDEBAR -->
+        <nav class="sidebar" id="sidebar">
+            <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="brand">
+                CINE<span class="brand-light">MIX</span>
+            </a>
+
+            <div class="nav-section-label">Explore</div>
+            <ul class="nav-links">
+                <li>
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Index"
+                       class="@(string.IsNullOrEmpty(currentStatus) ? "active" : "")">
+                        <i class="fas fa-home"></i> All Movies
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-status="2"
+                       class="@(currentStatus == "2" ? "active" : "")">
+                        <i class="fas fa-ticket-alt"></i> Now Showing
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-status="1"
+                       class="@(currentStatus == "1" ? "active" : "")">
+                        <i class="fas fa-clock"></i> Coming Soon
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-status="3"
+                       class="@(currentStatus == "3" ? "active" : "")">
+                        <i class="fas fa-history"></i> Archive
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- MAIN WRAPPER -->
+        <div class="main-wrapper" id="mainWrapper">
+            <header class="top-header">
+                <div class="d-flex align-items-center gap-3 flex-grow-1">
+                    <button class="toggle-btn" id="toggleBtn" type="button" title="Toggle Menu">
+                        <i class="fas fa-bars" id="toggleIcon"></i>
+                    </button>
+
+                    <form asp-area="Customer" asp-controller="Home" asp-action="Index" method="get" class="search-bar">
+                        <i class="fas fa-search text-secondary"></i>
+                        <input type="text" name="searchTerm" value="@Context.Request.Query["searchTerm"]" placeholder="Search titles, stories..." />
+                    </form>
+                </div>
+            </header>
+
+            <!-- PAGE BODY -->
+            <main class="flex-grow-1 d-flex flex-column">
+                @RenderBody()
+            </main>
+
+            <!-- FOOTER -->
+            <footer>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <span class="fw-bold fs-5 brand-footer">CINE<span class="text-white">MIX</span></span>
+                        <span class="text-secondary ms-2 small">Your Ultimate Cinema Booking Experience</span>
+                    </div>
+                    <div class="text-secondary small">
+                        &copy; @DateTime.Now.Year CineMix. All Rights Reserved.
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- YOUTUBE TRAILER OVERLAY -->
+    <div class="video-overlay" id="videoOverlay" aria-hidden="true">
+        <div class="video-container">
+            <button type="button" class="close-video" aria-label="Close trailer">&times;</button>
+            <iframe id="videoFrame" title="Movie trailer" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/customer/customer.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

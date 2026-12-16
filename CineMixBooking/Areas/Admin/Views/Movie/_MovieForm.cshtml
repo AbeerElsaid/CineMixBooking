@@ -1,0 +1,97 @@
+@model MovieVM
+@{
+    var editing = Model.Id > 0;
+    var selectedCategories = (Model.SelectedCategoryIds ?? new List<int>()).ToHashSet();
+    var selectedActors = (Model.SelectedActorIds ?? new List<int>()).ToHashSet();
+}
+
+<form asp-area="Admin" asp-controller="Movie" asp-action="@(editing ? "Edit" : "Create")" method="post" enctype="multipart/form-data" class="cine-panel form-stack">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="ExistingMainImg" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-8"><label asp-for="Name" class="cine-label">Movie title <span class="text-danger">*</span></label><input asp-for="Name" class="form-control cine-input" /><span asp-validation-for="Name" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="Status" class="cine-label">Status <span class="text-danger">*</span></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<MovieStatus>()" class="form-select cine-select"></select><span asp-validation-for="Status" class="text-danger small"></span></div>
+        <div class="col-12"><label asp-for="Description" class="cine-label">Description <span class="optional-tag">(Optional)</span></label><textarea asp-for="Description" rows="5" class="form-control cine-textarea"></textarea><span asp-validation-for="Description" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="Price" class="cine-label">Ticket price (EGP) <span class="text-danger">*</span></label><input asp-for="Price" type="number" min="0" step="0.01" class="form-control cine-input" /><span asp-validation-for="Price" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="DateTime" class="cine-label">Showtime <span class="text-danger">*</span></label><input asp-for="DateTime" type="datetime-local" class="form-control cine-input" /><span asp-validation-for="DateTime" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="CinemaId" class="cine-label">Cinema <span class="text-danger">*</span></label><select asp-for="CinemaId" asp-items="Model.CinemasList" class="form-select cine-select"><option value="">Select cinema</option></select><span asp-validation-for="CinemaId" class="text-danger small"></span></div>
+        <div class="col-md-6">
+            <label class="cine-label">Categories <span class="optional-tag">(Optional)</span></label>
+            @if (Model.CategoriesList.Any())
+            {
+                <div class="tag-picker" id="categoryTagPicker">
+                    <div class="tag-picker-box" tabindex="0" role="button" aria-haspopup="listbox">
+                        <div class="tag-picker-pills"></div>
+                        <span class="tag-picker-placeholder">Click to select...</span>
+                    </div>
+                    <div class="tag-picker-dropdown">
+                        <input type="text" class="form-control cine-input tag-picker-search mb-2" placeholder="Filter categories..." />
+                        <div class="tag-picker-list">
+                            @foreach (var category in Model.CategoriesList)
+                            {
+                                var categoryId = int.Parse(category.Value);
+                                <label class="tag-picker-option">
+                                    <input type="checkbox" name="SelectedCategoryIds" value="@category.Value" data-label="@category.Text" checked="@selectedCategories.Contains(categoryId)" />
+                                    <span class="tag-picker-check"></span>
+                                    <span class="tag-picker-text">@category.Text</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <p class="text-secondary small mb-0">No categories exist yet. Add a category first.</p>
+            }
+            <span asp-validation-for="SelectedCategoryIds" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label class="cine-label">Actors <span class="optional-tag">(Optional)</span></label>
+            @if (Model.ActorsList.Any())
+            {
+                <div class="tag-picker" id="actorTagPicker">
+                    <div class="tag-picker-box" tabindex="0" role="button" aria-haspopup="listbox">
+                        <div class="tag-picker-pills"></div>
+                        <span class="tag-picker-placeholder">Click to select...</span>
+                    </div>
+                    <div class="tag-picker-dropdown">
+                        <input type="text" class="form-control cine-input tag-picker-search mb-2" placeholder="Filter actors..." />
+                        <div class="tag-picker-list">
+                            @foreach (var actor in Model.ActorsList)
+                            {
+                                var actorId = int.Parse(actor.Value);
+                                <label class="tag-picker-option">
+                                    <input type="checkbox" name="SelectedActorIds" value="@actor.Value" data-label="@actor.Text" checked="@selectedActors.Contains(actorId)" />
+                                    <span class="tag-picker-check"></span>
+                                    <span class="tag-picker-text">@actor.Text</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <p class="text-secondary small mb-0">No actors exist yet. Add an actor first.</p>
+            }
+            <span asp-validation-for="SelectedActorIds" class="text-danger small"></span>
+        </div>
+        <div class="col-12"><label asp-for="TrailerUrl" class="cine-label">Trailer URL <span class="optional-tag">(Optional)</span></label><input asp-for="TrailerUrl" type="url" class="form-control cine-input" placeholder="https://www.youtube.com/watch?v=..." /><span asp-validation-for="TrailerUrl" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="MainImgFile" class="cine-label">Main poster @if (editing) { <span class="optional-tag">(Optional)</span> } else { <span class="text-danger">*</span> }</label><input asp-for="MainImgFile" type="file" accept="image/*" class="form-control cine-input" data-preview-target="moviePosterPreview" /><div class="img-preview-box mt-3"><img id="moviePosterPreview" class="image-preview @(editing && !string.IsNullOrWhiteSpace(Model.ExistingMainImg) ? "" : "d-none")" src="@(editing && !string.IsNullOrWhiteSpace(Model.ExistingMainImg) ? ImagePathHelper.GetUrl(Url, "movies", Model.ExistingMainImg) : "")" alt="Movie poster preview" /><span class="text-secondary preview-placeholder @(editing && !string.IsNullOrWhiteSpace(Model.ExistingMainImg) ? "d-none" : "")">Poster preview appears here</span></div><span asp-validation-for="MainImgFile" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="SubImgFiles" class="cine-label">Gallery images <span class="optional-tag">(Optional)</span></label><input asp-for="SubImgFiles" type="file" accept="image/*" multiple class="form-control cine-input" /><small class="text-secondary">You can upload several gallery images. Existing images are retained when editing.</small><span asp-validation-for="SubImgFiles" class="text-danger small"></span>
+            @if (Model.ExistingSubImages.Any())
+            {
+                <div class="image-gallery mt-3">
+                    @foreach (var image in Model.ExistingSubImages)
+                    {
+                        <img src="@ImagePathHelper.GetUrl(Url, "movies", image.Img)" alt="@Model.Name gallery image" class="gallery-thumb" />
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 pt-2"><button type="submit" class="btn-cine btn-cine-primary"><i class="fas fa-save"></i> @(editing ? "Save Changes" : "Create Movie")</button><a asp-area="Admin" asp-controller="Movie" asp-action="Index" class="btn-cine btn-cine-secondary">Cancel</a></div>
+</form>

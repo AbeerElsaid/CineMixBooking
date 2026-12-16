@@ -1,0 +1,17 @@
+@model CinemaVM
+@{
+    var editing = Model.Id > 0;
+}
+<form asp-area="Admin" asp-controller="Cinema" asp-action="@(editing ? "Edit" : "Create")" method="post" enctype="multipart/form-data" class="cine-panel form-stack">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="ExistingImg" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Name" class="cine-label">Cinema name <span class="text-danger">*</span></label><input asp-for="Name" class="form-control cine-input" /><span asp-validation-for="Name" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="Address" class="cine-label">Address <span class="optional-tag">(Optional)</span></label><input asp-for="Address" class="form-control cine-input" /><span asp-validation-for="Address" class="text-danger small"></span></div>
+        <div class="col-12"><label asp-for="Description" class="cine-label">Description <span class="optional-tag">(Optional)</span></label><textarea asp-for="Description" rows="4" class="form-control cine-textarea"></textarea><span asp-validation-for="Description" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="ImageFile" class="cine-label">Cinema logo / image @if (editing) { <span class="optional-tag">(Optional)</span> } else { <span class="text-danger">*</span> }</label><input asp-for="ImageFile" type="file" accept="image/*" class="form-control cine-input" data-preview-target="cinemaImagePreview" /><div class="img-preview-box mt-3"><img id="cinemaImagePreview" class="image-preview @(editing ? "" : "d-none")" src="@(editing ? ImagePathHelper.GetUrl(Url, "cinemas", Model.ExistingImg) : "")" alt="Cinema image preview" /><span class="text-secondary preview-placeholder @(editing ? "d-none" : "")">Image preview appears here</span></div><span asp-validation-for="ImageFile" class="text-danger small"></span></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 pt-2"><button type="submit" class="btn-cine btn-cine-primary"><i class="fas fa-save"></i> @(editing ? "Save Changes" : "Create Cinema")</button><a asp-area="Admin" asp-controller="Cinema" asp-action="Index" class="btn-cine btn-cine-secondary">Cancel</a></div>
+</form>

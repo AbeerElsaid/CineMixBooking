@@ -1,0 +1,149 @@
+﻿@model CustomerHomeVM
+@{
+    ViewData["Title"] = "Explore Movies";
+    var heroBg = Model.FeaturedMovie?.SubImages?.FirstOrDefault()?.Img
+                 ?? Model.FeaturedMovie?.MainImg
+                 ?? "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600";
+}
+
+<!-- 1. HERO BANNER -->
+@if (Model.FeaturedMovie != null)
+{
+    <section class="hero">
+        <img class="hero-background" src="@ImagePathHelper.GetUrl(Url, "movies", heroBg)" alt="" />
+        <div class="hero-content">
+            <span class="hero-badge">
+                <i class="fas fa-fire me-1"></i> Featured • @Model.FeaturedMovie.Status
+            </span>
+            <h1>@Model.FeaturedMovie.Name</h1>
+            <p>
+                @(Model.FeaturedMovie.Description?.Length > 170
+                    ? Model.FeaturedMovie.Description[..170] + "..."
+                    : Model.FeaturedMovie.Description)
+            </p>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4 text-secondary small">
+                <span><i class="fas fa-building text-danger me-1"></i> @Model.FeaturedMovie.Cinema?.Name</span>
+                <span><i class="fas fa-calendar-alt text-danger me-1"></i> @Model.FeaturedMovie.DateTime.ToString("dd MMM yyyy • hh:mm tt")</span>
+                <span class="text-white fw-semibold"><i class="fas fa-ticket-alt text-danger me-1"></i> @Model.FeaturedMovie.Price.ToString("0") EGP</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+                @if (!string.IsNullOrEmpty(Model.FeaturedMovie.TrailerUrl))
+                {
+                    <button type="button" class="btn-cine btn-cine-light" data-trailer-url="@Model.FeaturedMovie.TrailerUrl">
+                        <i class="fas fa-play"></i> Watch Trailer
+                    </button>
+                }
+                <a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@Model.FeaturedMovie.Id"
+                   class="btn-cine btn-cine-primary">
+                    <i class="fas fa-info-circle"></i> Movie Details
+                </a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- 2. FILTERS & MOVIES GRID -->
+<div class="content-padding">
+    <!-- Filter Bar -->
+    <form asp-area="Customer" asp-controller="Home" asp-action="Index" method="get" class="filter-bar">
+        <div class="row g-3 align-items-end">
+            <input type="hidden" name="status" value="@Model.Status" />
+            <div class="col-md-3">
+                <label class="form-label small text-secondary mb-1">Search Movie</label>
+                <input type="text" asp-for="SearchTerm" name="searchTerm" class="form-control cine-input" placeholder="Movie name..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-secondary mb-1">Category</label>
+                <select asp-for="CategoryId" name="categoryId" asp-items="Model.CategoriesList" class="form-select cine-select">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-secondary mb-1">Cinema</label>
+                <select asp-for="CinemaId" name="cinemaId" asp-items="Model.CinemasList" class="form-select cine-select">
+                    <option value="">All Cinemas</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn-cine btn-cine-primary flex-grow-1 justify-content-center">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+                <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn-cine btn-cine-glass px-3" title="Reset Filters">
+                    <i class="fas fa-undo"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Section Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">
+            @(Model.Status.HasValue ? $"{Model.Status} Movies" : "Trending & Now Showing")
+        </h2>
+        <span class="text-secondary small">Showing @Model.Movies.Count() movie(s)</span>
+    </div>
+
+    <!-- Movies Grid -->
+    @if (!Model.Movies.Any())
+    {
+        <div class="empty-state text-center py-5 my-4 rounded-3">
+            <i class="fas fa-film fa-3x text-secondary mb-3"></i>
+            <h4>No movies matched your search</h4>
+            <p class="text-secondary mb-3">Try clearing your filters or searching with a different keyword.</p>
+            <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn-cine btn-cine-primary">
+                Show All Movies
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="movie-grid">
+            @foreach (var movie in Model.Movies)
+            {
+                <div class="movie-card">
+                    <div class="movie-poster-wrap">
+                        <a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@movie.Id">
+                            <img src="@(string.IsNullOrEmpty(movie.MainImg) ? "https://via.placeholder.com/300x450?text=No+Poster" : ImagePathHelper.GetUrl(Url, "movies", movie.MainImg))"
+                                 alt="@movie.Name" loading="lazy" />
+                        </a>
+                        <span class="status-pill status-@movie.Status">@movie.Status</span>
+                        <span class="price-badge">@movie.Price.ToString("0") EGP</span>
+                    </div>
+
+                    <div class="card-info">
+                        <div>
+                            <div class="card-title" title="@movie.Name">@movie.Name</div>
+                            <div class="card-meta">
+                                <span><i class="fas fa-building text-danger me-1"></i> @movie.Cinema?.Name</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                @foreach (var mc in movie.MovieCategories.Take(2))
+                                {
+                                    <span class="category-chip badge rounded-pill">
+                                        @mc.Category?.Name
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-auto">
+                            <a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@movie.Id"
+                               class="btn-cine btn-cine-primary flex-grow-1 justify-content-center py-2 px-2 btn-compact">
+                                Details
+                            </a>
+                            @if (!string.IsNullOrEmpty(movie.TrailerUrl))
+                            {
+                                <button type="button" class="btn-cine btn-cine-glass py-2 px-3"
+                                        data-trailer-url="@movie.TrailerUrl" title="Watch Trailer">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

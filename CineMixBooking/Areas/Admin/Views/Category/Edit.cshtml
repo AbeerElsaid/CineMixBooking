@@ -1,0 +1,10 @@
+@model CategoryVM
+@{
+    ViewData["Title"] = "Edit Category";
+}
+<h1 class="page-title mb-4">Edit Category</h1>
+<partial name="_CategoryForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,29 @@
+@model MovieVM
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+<h1 class="page-title mb-4">Edit Movie</h1>
+<partial name="_MovieForm" model="Model" />
+
+@if (Model.ExistingSubImages.Any())
+{
+    <section class="cine-panel mt-4">
+        <h2 class="h5 mb-3">Manage Existing Gallery Images</h2>
+        <div class="managed-image-grid">
+            @foreach (var image in Model.ExistingSubImages)
+            {
+                var formId = $"deleteSubImage-{image.Id}";
+                var imageId = $"subImage-{image.Id}";
+                <div class="managed-image" id="@imageId">
+                    <img src="@ImagePathHelper.GetUrl(Url, "movies", image.Img)" alt="Gallery image for @Model.Name" />
+                    <button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="this gallery image">Remove</button>
+                    <form id="@formId" asp-area="Admin" asp-controller="Movie" asp-action="DeleteSubImage" asp-route-id="@image.Id" method="post" data-remove-target="@imageId" class="d-none">@Html.AntiForgeryToken()</form>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

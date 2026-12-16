@@ -1,0 +1,18 @@
+@model ActorVM
+@{
+    var editing = Model.Id > 0;
+}
+<form asp-area="Admin" asp-controller="Actor" asp-action="@(editing ? "Edit" : "Create")" method="post" enctype="multipart/form-data" class="cine-panel form-stack">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="ExistingImg" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="FirstName" class="cine-label">First name <span class="text-danger">*</span></label><input asp-for="FirstName" class="form-control cine-input" /><span asp-validation-for="FirstName" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="LastName" class="cine-label">Last name <span class="text-danger">*</span></label><input asp-for="LastName" class="form-control cine-input" /><span asp-validation-for="LastName" class="text-danger small"></span></div>
+        <div class="col-12"><label asp-for="Bio" class="cine-label">Bio <span class="optional-tag">(Optional)</span></label><textarea asp-for="Bio" rows="4" class="form-control cine-textarea"></textarea><span asp-validation-for="Bio" class="text-danger small"></span></div>
+        <div class="col-12"><label asp-for="News" class="cine-label">News <span class="optional-tag">(Optional)</span></label><textarea asp-for="News" rows="3" class="form-control cine-textarea" placeholder="Recent news or updates about this actor"></textarea><span asp-validation-for="News" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="ImageFile" class="cine-label">Profile photo @if (editing) { <span class="optional-tag">(Optional)</span> } else { <span class="text-danger">*</span> }</label><input asp-for="ImageFile" type="file" accept="image/*" class="form-control cine-input" data-preview-target="actorImagePreview" /><div class="img-preview-box mt-3"><img id="actorImagePreview" class="image-preview actor-preview @(editing ? "" : "d-none")" src="@(editing ? ImagePathHelper.GetUrl(Url, "actors", Model.ExistingImg) : "")" alt="Actor photo preview" /><span class="text-secondary preview-placeholder @(editing ? "d-none" : "")">Photo preview appears here</span></div><span asp-validation-for="ImageFile" class="text-danger small"></span></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 pt-2"><button type="submit" class="btn-cine btn-cine-primary"><i class="fas fa-save"></i> @(editing ? "Save Changes" : "Create Actor")</button><a asp-area="Admin" asp-controller="Actor" asp-action="Index" class="btn-cine btn-cine-secondary">Cancel</a></div>
+</form>

@@ -1,0 +1,10 @@
+@model MovieVM
+@{
+    ViewData["Title"] = "Create Movie";
+}
+<h1 class="page-title mb-4">Create Movie</h1>
+<partial name="_MovieForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

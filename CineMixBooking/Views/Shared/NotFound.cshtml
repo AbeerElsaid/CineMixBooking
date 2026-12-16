@@ -1,0 +1,13 @@
+@{
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Page Unavailable";
+}
+<section class="not-found-page">
+    <div class="not-found-card">
+        <span class="not-found-code">404</span>
+        <div class="not-found-icon"><i class="fas fa-film"></i></div>
+        <h1>Page Unavailable</h1>
+        <p>The page you’re looking for isn’t available. It may have moved, or the feature is not currently offered.</p>
+        <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn-cine btn-cine-primary"><i class="fas fa-arrow-left"></i> Back to Movies</a>
+    </div>
+</section>
