@@ -77,10 +77,10 @@
 
     @if (Model.RelatedMovies.Any())
     {
-        <section class="mt-5"><h2 class="section-title">You May Also Like</h2><div class="movie-grid">
+        <section class="mt-5 you-may-also-like"><h2 class="section-title">You May Also Like</h2><div class="movie-grid related-grid">
             @foreach (var related in Model.RelatedMovies)
             {
-                <article class="movie-card"><a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@related.Id"><img class="related-poster" src="@ImagePathHelper.GetUrl(Url, "movies", related.MainImg)" alt="@related.Name" loading="lazy" /></a><div class="card-info"><h3 class="card-title">@related.Name</h3><a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@related.Id" class="btn-cine btn-cine-primary justify-content-center">View Details</a></div></article>
+                <article class="movie-card related-card"><a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@related.Id"><img class="related-poster" src="@ImagePathHelper.GetUrl(Url, "movies", related.MainImg)" alt="@related.Name" loading="lazy" /></a><div class="card-info card-body movie-card-body related-card-body"><h3 class="card-title movie-title related-card-title">@related.Name</h3><a asp-area="Customer" asp-controller="Home" asp-action="Details" asp-route-id="@related.Id" class="btn-cine btn-cine-primary justify-content-center view-details">View Details</a></div></article>
             }
         </div></section>
     }

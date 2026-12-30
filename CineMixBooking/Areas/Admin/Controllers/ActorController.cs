@@ -1,12 +1,15 @@
 ﻿using CineMixBooking.Models;
 using CineMixBooking.Repositories.Interfaces;
 using CineMixBooking.Services.Interfaces;
+using CineMixBooking.Utility;
 using CineMixBooking.ViewModels.Admin;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineMixBooking.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize(Roles = $"{SD.SuperAdminRole},{SD.AdminRole},{SD.SupervisorRole},{SD.EmployeeRole}")]
 public class ActorController : Controller
 {
     private readonly IGenericRepository<Actor> _actorRepo;
@@ -56,7 +59,7 @@ public class ActorController : Controller
         await _actorRepo.AddAsync(actor, ct);
         await _actorRepo.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Actor created successfully!";
+        TempData["ToastSuccess"] = "Actor created successfully!";
         return RedirectToAction(nameof(Index));
     }
 
@@ -108,7 +111,7 @@ public class ActorController : Controller
         _actorRepo.Update(actor);
         await _actorRepo.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Actor updated successfully!";
+        TempData["ToastSuccess"] = "Actor updated successfully!";
         return RedirectToAction(nameof(Index));
     }
 
@@ -128,7 +131,7 @@ public class ActorController : Controller
         _actorRepo.Delete(actor);
         await _actorRepo.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Actor deleted successfully!";
+        TempData["ToastSuccess"] = "Actor deleted successfully!";
         return RedirectToAction(nameof(Index));
     }
 }

@@ -1,0 +1,71 @@
+﻿@model CineMixBooking.Areas.Identity.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<h1 class="brand-title"><i class="fa-solid fa-film"></i> CineMix</h1>
+<p class="brand-subtitle">Create your account to start booking</p>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-area="Identity" asp-controller="Account" asp-action="Register" method="post" class="register-form">
+    @Html.AntiForgeryToken()
+
+    <div class="form-row">
+        <div class="form-group">
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" class="form-control" placeholder="Enter your first name" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" class="form-control" placeholder="Enter your last name" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" placeholder="Create a strong password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm your password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+    </div>
+
+    <button type="submit" class="login-btn">Create Account</button>
+</form>
+
+<div class="divider"><span>Or sign up with</span></div>
+
+<form asp-area="Identity" asp-controller="Account" asp-action="ExternalLogin" method="post">
+    @Html.AntiForgeryToken()
+    <div class="social-buttons">
+        <button type="submit" name="provider" value="Google" class="btn-social">
+            <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+        </button>
+        <button type="submit" name="provider" value="Microsoft" class="btn-social">
+            <i class="fa-brands fa-microsoft" style="color: #00a4ef;"></i> Microsoft
+        </button>
+        <button type="submit" name="provider" value="Facebook" class="btn-social">
+            <i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook
+        </button>
+    </div>
+</form>
+
+<p class="footer-link">
+    Already have an account?
+    <a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign In</a>
+</p>

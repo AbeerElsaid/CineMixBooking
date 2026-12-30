@@ -1,0 +1,174 @@
+@model ApplicationUser
+
+@{
+    ViewData["Title"] = "User Details";
+    var userRoles = (List<string>?)ViewBag.UserRoles ?? new List<string>();
+    var isOwner = (bool?)ViewBag.IsOwner ?? false;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"] - @Model.Email</h2>
+    <a href="@Url.Action("Index", "Users")" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Users
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card bg-dark border-warning mb-4">
+            <div class="card-header bg-dark border-warning">
+                <h5 class="text-light">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>First Name</strong></label>
+                        <p class="text-light">@Model.FirstName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Last Name</strong></label>
+                        <p class="text-light">@Model.LastName</p>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-light"><strong>Email</strong></label>
+                    <p class="text-light">@Model.Email</p>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>City</strong></label>
+                        <p class="text-light">@(string.IsNullOrEmpty(Model.City) ? "Not specified" : Model.City)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Address</strong></label>
+                        <p class="text-light">@(string.IsNullOrEmpty(Model.Address) ? "Not specified" : Model.Address)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-dark border-warning mb-4">
+            <div class="card-header bg-dark border-warning">
+                <h5 class="text-light">Account Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Status</strong></label>
+                        <div>
+                            @{
+                                var statusBadgeClass = GetStatusBadgeClass(Model);
+                                var statusText = GetStatusText(Model);
+                            }
+                            <span class="badge @statusBadgeClass" style="font-size: 1rem;">@statusText</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Email Confirmed</strong></label>
+                        <p>
+                            @if (Model.EmailConfirmed)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check"></i> Yes
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    <i class="fas fa-times"></i> No
+                                </span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Roles</strong></label>
+                        <div>
+                            @foreach (var role in userRoles)
+                            {
+                                <span class="badge bg-info">@role</span>
+                            }
+                            @if (userRoles.Count == 0)
+                            {
+                                <span class="text-muted">No roles assigned</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Account Created</strong></label>
+                        <p class="text-muted">@Model.Id</p>
+                    </div>
+                </div>
+
+                @if (Model.LockoutEnd.HasValue && Model.LockoutEnd > DateTimeOffset.UtcNow)
+                {
+                    <div class="alert alert-warning mb-0">
+                        <strong>Lockout Until:</strong> @Model.LockoutEnd.Value.ToString("yyyy-MM-dd HH:mm:ss") UTC
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("Edit", "Users", new { id = Model.Id })" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Edit User
+            </a>
+            <a href="@Url.Action("Index", "Users")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Users
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(255, 215, 0, 0.1);
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.75rem;
+    }
+</style>
+
+@functions {
+    private string GetStatusBadgeClass(ApplicationUser user)
+    {
+        if (user.IsOwner)
+            return "bg-warning text-dark";
+
+        if (user.LockoutEnd == null)
+            return "bg-success";
+
+        if (user.LockoutEnd > DateTimeOffset.UtcNow)
+        {
+            if (user.LockoutEnd.Value.Year > DateTimeOffset.UtcNow.AddYears(50).Year)
+                return "bg-danger";
+            return "bg-warning text-dark";
+        }
+
+        return "bg-success";
+    }
+
+    private string GetStatusText(ApplicationUser user)
+    {
+        if (user.IsOwner)
+            return "Owner";
+
+        if (user.LockoutEnd == null)
+            return "Active";
+
+        if (user.LockoutEnd > DateTimeOffset.UtcNow)
+        {
+            if (user.LockoutEnd.Value.Year > DateTimeOffset.UtcNow.AddYears(50).Year)
+                return "Permanently Banned";
+            return "Temporarily Locked";
+        }
+
+        return "Active";
+    }
+}

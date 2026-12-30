@@ -1,0 +1,207 @@
+/* Admin Users Management Styles */
+
+:root {
+    --dark-bg: #1a1a1a;
+    --darker-bg: #0f0f0f;
+    --card-bg: #2b2b2b;
+    --gold: #FFD700;
+    --text-light: #e0e0e0;
+    --text-muted: #a0a0a0;
+}
+
+/* Users Table Styling */
+.users-table {
+    background-color: var(--card-bg);
+    border-collapse: collapse;
+}
+
+.users-table thead {
+    background-color: var(--dark-bg);
+    border-bottom: 2px solid var(--gold);
+}
+
+.users-table th {
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+}
+
+.users-table td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #444;
+    color: var(--text-light);
+}
+
+.users-table tbody tr:hover {
+    background-color: #3a3a3a;
+    transition: background-color 0.2s ease;
+}
+
+/* Status Badge Styling */
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-badge.owner {
+    background-color: #FFD700;
+    color: #000;
+}
+
+.status-badge.active {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.status-badge.locked {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.status-badge.banned {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Card Styling */
+.admin-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--gold);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(255, 215, 0, 0.1);
+}
+
+.admin-card-header {
+    background-color: var(--dark-bg);
+    border-bottom: 1px solid var(--gold);
+    padding: 1rem;
+}
+
+.admin-card-header h5 {
+    color: var(--text-light);
+    margin: 0;
+}
+
+.admin-card-body {
+    padding: 1.5rem;
+}
+
+/* Form Styling */
+.form-control-dark,
+.form-select-dark {
+    background-color: var(--darker-bg);
+    border: 1px solid #444;
+    color: var(--text-light);
+}
+
+.form-control-dark:focus,
+.form-select-dark:focus {
+    background-color: #3a3a3a;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    color: var(--text-light);
+}
+
+/* Button Group Styling */
+.btn-group-admin {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-admin-primary {
+    background-color: #0d47a1;
+    border: 1px solid var(--gold);
+    color: var(--text-light);
+    transition: all 0.2s ease;
+}
+
+.btn-admin-primary:hover {
+    background-color: #1565c0;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.btn-admin-warning {
+    background-color: #f57c00;
+    border: 1px solid var(--gold);
+    color: #fff;
+}
+
+.btn-admin-warning:hover {
+    background-color: #e65100;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.btn-admin-danger {
+    background-color: #c62828;
+    border: 1px solid var(--gold);
+    color: #fff;
+}
+
+.btn-admin-danger:hover {
+    background-color: #b71c1c;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Alert Styling */
+.alert-admin-info {
+    background-color: #1e3a5f;
+    border-left: 4px solid var(--gold);
+    color: var(--text-light);
+}
+
+.alert-admin-warning {
+    background-color: #3f3300;
+    border-left: 4px solid var(--gold);
+    color: var(--text-light);
+}
+
+.alert-admin-danger {
+    background-color: #3f1a1a;
+    border-left: 4px solid #dc3545;
+    color: var(--text-light);
+}
+
+/* SweetAlert Dark Theme */
+.dark-swal .swal2-popup {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+}
+
+.dark-swal .swal2-title {
+    color: var(--text-light);
+}
+
+.dark-swal .swal2-html-container {
+    color: var(--text-light);
+}
+
+.dark-swal .swal2-confirm {
+    background-color: #0d47a1;
+}
+
+.dark-swal .swal2-cancel {
+    background-color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .users-table th,
+    .users-table td {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .btn-group-admin {
+        flex-direction: column;
+    }
+
+    .btn-group-admin > button,
+    .btn-group-admin > a {
+        width: 100%;
+    }
+}

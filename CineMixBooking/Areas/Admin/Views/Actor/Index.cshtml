@@ -1,3 +1,4 @@
+@using CineMixBooking.Utility
 @model IEnumerable<Actor>
 @{
     ViewData["Title"] = "Actors";
@@ -12,7 +13,7 @@
         @foreach (var actor in Model)
         {
             var formId = $"deleteActor-{actor.Id}";
-            <tr><td><img class="avatar-thumb" src="@ImagePathHelper.GetUrl(Url, "actors", actor.Img)" alt="@actor.FirstName @actor.LastName" /></td><td class="fw-semibold">@actor.FirstName @actor.LastName</td><td class="description-cell">@actor.Bio</td><td class="description-cell">@actor.News</td><td><div class="d-flex gap-2"><a asp-area="Admin" asp-controller="Actor" asp-action="Edit" asp-route-id="@actor.Id" class="btn-cine btn-cine-secondary btn-sm">Edit</a><button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="@actor.FirstName @actor.LastName">Delete</button><form id="@formId" asp-area="Admin" asp-controller="Actor" asp-action="Delete" asp-route-id="@actor.Id" method="post" class="d-none">@Html.AntiForgeryToken()</form></div></td></tr>
+            <tr><td><img class="avatar-thumb" src="@ImagePathHelper.GetUrl(Url, "actors", actor.Img)" alt="@actor.FirstName @actor.LastName" /></td><td class="fw-semibold">@actor.FirstName @actor.LastName</td><td class="description-cell">@actor.Bio</td><td class="description-cell">@actor.News</td><td><div class="d-flex gap-2"><a asp-area="Admin" asp-controller="Actor" asp-action="Edit" asp-route-id="@actor.Id" class="btn-cine btn-cine-secondary btn-sm">Edit</a>@if (!User.IsInRole(SD.EmployeeRole)){<button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="@actor.FirstName @actor.LastName">Delete</button><form id="@formId" asp-area="Admin" asp-controller="Actor" asp-action="Delete" asp-route-id="@actor.Id" method="post" class="d-none">@Html.AntiForgeryToken()</form>}</div></td></tr>
         }
     </tbody>
 </table></div>

@@ -1,11 +1,14 @@
 ﻿using CineMixBooking.Models;
 using CineMixBooking.Repositories.Interfaces;
+using CineMixBooking.Utility;
 using CineMixBooking.ViewModels.Admin;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineMixBooking.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize(Roles = $"{SD.SuperAdminRole},{SD.AdminRole},{SD.SupervisorRole},{SD.EmployeeRole}")]
 public class CategoryController : Controller
 {
     private readonly IGenericRepository<Category> _categoryRepo;
@@ -46,7 +49,7 @@ public class CategoryController : Controller
         await _categoryRepo.AddAsync(category, ct);
         await _categoryRepo.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Category created successfully!";
+        TempData["ToastSuccess"] = "Category created successfully!";
         return RedirectToAction(nameof(Index));
     }
 
@@ -83,7 +86,7 @@ public class CategoryController : Controller
         _categoryRepo.Update(category);
         await _categoryRepo.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Category updated successfully!";
+        TempData["ToastSuccess"] = "Category updated successfully!";
         return RedirectToAction(nameof(Index));
     }
 
@@ -101,7 +104,7 @@ public class CategoryController : Controller
         _categoryRepo.Delete(category);
         await _categoryRepo.SaveChangesAsync(ct);
 
-        TempData["Success"] = "Category deleted successfully!";
+        TempData["ToastSuccess"] = "Category deleted successfully!";
         return RedirectToAction(nameof(Index));
     }
 }

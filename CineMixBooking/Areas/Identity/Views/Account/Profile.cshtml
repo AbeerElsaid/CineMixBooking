@@ -1,0 +1,186 @@
+﻿@model CineMixBooking.Areas.Identity.ViewModels.ProfileViewModel
+@using CineMixBooking.Utility
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CineMix Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/Identity/auth.css" asp-append-version="true" />
+    <style>
+        .profile-page {
+            min-height: 100vh;
+            background: #121921;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #fff;
+        }
+        .profile-card {
+            background: rgba(18, 25, 33, 0.92);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            max-width: 560px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
+        }
+        .profile-card h1 { margin-bottom: 0.25rem; }
+        .profile-card .brand-subtitle { margin-bottom: 1.25rem; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
+        .badge-role {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .badge-verified {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(46, 204, 113, 0.18);
+            border: 1px solid rgba(46, 204, 113, 0.5);
+            color: #2ecc71;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .readonly-note {
+            color: #888;
+            font-size: 0.78rem;
+            margin-top: 0.25rem;
+        }
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.25rem;
+        }
+        .btn-outline-cine {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #eee;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+        .btn-outline-cine:hover {
+            border-color: var(--glow-color, #c084fc);
+            color: #fff;
+            box-shadow: 0 0 12px var(--glow-color, #c084fc);
+        }
+        .alert-success {
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            color: #2ecc71;
+            padding: 0.6rem 0.9rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-page">
+        <div class="profile-card">
+            <h1 class="brand-title"><i class="fa-solid fa-user-circle"></i> My Profile</h1>
+            <p class="brand-subtitle">Manage your account details</p>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert-success">@TempData["Success"]</div>
+            }
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <form asp-area="Identity" asp-controller="Account" asp-action="Profile" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="FirstName"></label>
+                        <input asp-for="FirstName" class="form-control" placeholder="Enter your first name" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="LastName"></label>
+                        <input asp-for="LastName" class="form-control" placeholder="Enter your last name" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input asp-for="Email" class="form-control" readonly />
+                        @if (Model.EmailConfirmed)
+                        {
+                            <span class="badge-verified"><i class="fa-solid fa-check"></i> Verified</span>
+                        }
+                    </div>
+                    <p class="readonly-note">Email address cannot be changed.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Role</label>
+                    <div class="badge-row">
+                        @if (Model.Roles != null && Model.Roles.Any())
+                        {
+                            foreach (var role in Model.Roles)
+                            {
+                                <span class="badge-role">@role</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="badge-role">Customer</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="City"></label>
+                    <input asp-for="City" class="form-control" placeholder="Enter your city" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Address"></label>
+                    <input asp-for="Address" class="form-control" placeholder="Enter your address" />
+                </div>
+
+                <button type="submit" class="login-btn">Save Changes</button>
+            </form>
+
+            <div class="profile-actions">
+                <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn-outline-cine">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </a>
+                @if (Model.Roles != null && (Model.Roles.Contains(SD.SuperAdminRole) || Model.Roles.Contains(SD.AdminRole) || Model.Roles.Contains(SD.SupervisorRole) || Model.Roles.Contains(SD.EmployeeRole)))
+                {
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn-outline-cine">
+                        <i class="fa-solid fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

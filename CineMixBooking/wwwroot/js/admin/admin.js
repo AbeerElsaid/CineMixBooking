@@ -12,9 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mainWrapper?.classList.add('initialized');
     }
 
-    const successMessage = document.getElementById('adminSuccessMessage')?.dataset.message;
-    if (successMessage) showSuccessToast(successMessage);
-
     document.addEventListener('click', event => {
         const deleteButton = event.target.closest('[data-delete-form]');
         if (deleteButton) {
@@ -64,16 +61,12 @@ function closeSidebar() {
 
 // 2. SWEETALERT2 DELETE CONFIRMATION
 function confirmDelete(formId, itemName) {
-    Swal.fire({
+    confirmAction({
         title: 'Are you sure?',
         text: `You are about to delete "${itemName}". This action cannot be undone!`,
         icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#e50914',
-        cancelButtonColor: '#2d2d2d',
-        confirmButtonText: 'Yes, delete it!',
-        background: '#1c1c1c',
-        color: '#ffffff'
+        confirmText: 'Yes, delete it!',
+        cancelText: 'Cancel'
     }).then(async confirmation => {
         if (!confirmation.isConfirmed) return;
         const form = document.getElementById(formId);
@@ -92,9 +85,9 @@ function confirmDelete(formId, itemName) {
 
                 const removeTarget = document.getElementById(form.dataset.removeTarget);
                 if (removeTarget) removeTarget.remove();
-                Swal.fire({ icon: 'success', title: payload.message, background: '#1c1c1c', color: '#ffffff' });
+                showToast('success', payload.message);
             } catch (error) {
-                Swal.fire({ icon: 'error', title: 'Unable to delete', text: error.message, background: '#1c1c1c', color: '#ffffff' });
+                showToast('error', error.message || 'Unable to delete');
             }
             return;
         }
@@ -225,18 +218,8 @@ document.addEventListener('input', function (event) {
 });
 
 function showSuccessToast(message) {
-    if (!message || typeof window.Swal === 'undefined') return;
-    window.Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'success',
-        title: message,
-        showConfirmButton: false,
-        timer: 3000,
-        timerProgressBar: true,
-        background: '#1c1c1c',
-        color: '#ffffff'
-    });
+    if (!message) return;
+    showToast('success', message);
 }
 // Live filtering for compact category/actor select boxes.
 document.addEventListener('input', event => {

@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@using CineMixBooking.Utility
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -22,6 +26,10 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <!-- Customer Custom CSS -->
     <link rel="stylesheet" href="~/css/customer/customer.css" asp-append-version="true" />
+    <style>
+        .profile-link { transition: color 0.2s ease, opacity 0.2s ease; }
+        .profile-link:hover { color: #fff !important; opacity: 0.85; }
+    </style>
 </head>
 <body>
     @{
@@ -79,6 +87,46 @@
                         <i class="fas fa-search text-secondary"></i>
                         <input type="text" name="searchTerm" value="@Context.Request.Query["searchTerm"]" placeholder="Search titles, stories..." />
                     </form>
+                </div>
+
+                <!-- Authentication UI in Header -->
+                <div class="d-flex align-items-center gap-3">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-area="Identity" asp-controller="Account" asp-action="Profile" class="d-flex align-items-center gap-2 text-secondary text-decoration-none profile-link">
+                            <i class="fas fa-user-circle fs-5"></i>
+                            @{
+                                var navUser = await UserManager.GetUserAsync(User);
+                                var navName = !string.IsNullOrWhiteSpace(navUser?.FirstName)
+                                    ? navUser.FirstName
+                                    : (User.Identity?.Name?.Split('@').FirstOrDefault() ?? User.Identity?.Name);
+                            }
+                            <span class="small">Hi, @navName</span>
+                        </a>
+
+                        @if (User.IsInRole(SD.SuperAdminRole) || User.IsInRole(SD.AdminRole) || User.IsInRole(SD.SupervisorRole) || User.IsInRole(SD.EmployeeRole))
+                        {
+                            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn-cine btn-cine-secondary py-1 px-2 btn-sm">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        }
+
+                        <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-cine btn-cine-danger py-1 px-2 btn-sm" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity" asp-controller="Account" asp-action="Login" class="btn-cine btn-cine-primary py-1 px-2 btn-sm">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a asp-area="Identity" asp-controller="Account" asp-action="Register" class="btn-cine btn-cine-secondary py-1 px-2 btn-sm">
+                            <i class="fas fa-user-plus"></i> Register
+                        </a>
+                    }
                 </div>
             </header>
 

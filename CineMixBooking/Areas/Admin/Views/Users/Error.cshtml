@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <h4 class="alert-heading">
+        <i class="fas fa-exclamation-triangle"></i> Error
+    </h4>
+    <p>@ViewBag.Message</p>
+    <hr />
+    <a href="@Url.Action("Index", "Users")" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Users
+    </a>
+</div>

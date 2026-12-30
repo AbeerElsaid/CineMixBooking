@@ -941,3 +941,68 @@ footer {
 .rounded-3 {
     border-radius: 12px;
 }
+
+
+/* Equal-height cards & aligned buttons in "You May Also Like" */
+.movie-grid,
+.related-grid,
+.you-may-also-like .movie-grid,
+.you-may-also-like .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.movie-card,
+.related-card,
+.you-may-also-like .movie-card,
+.you-may-also-like .related-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-info,
+.card-body,
+.movie-card-body,
+.related-card-body,
+.related-card .card-body,
+.you-may-also-like .card-info,
+.you-may-also-like .card-body,
+.you-may-also-like .movie-card-body,
+.you-may-also-like .movie-card .card-info {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+}
+
+.card-title,
+.movie-title,
+.related-card-title,
+.related-card h3,
+.related-card h4,
+.you-may-also-like .card-title,
+.you-may-also-like .movie-title,
+.you-may-also-like .movie-card .card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.you-may-also-like .movie-card a,
+.you-may-also-like .movie-card .btn,
+.you-may-also-like .movie-card .btn-cine,
+.you-may-also-like .movie-card .view-details,
+.related-card a,
+.related-card .btn,
+.related-card .btn-cine,
+.movie-card .card-info a,
+.movie-card .card-info .btn-cine,
+.movie-card .view-details,
+.view-details {
+    margin-top: auto;
+}

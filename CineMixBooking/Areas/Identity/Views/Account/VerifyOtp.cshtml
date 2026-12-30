@@ -1,0 +1,32 @@
+﻿@model CineMixBooking.Areas.Identity.ViewModels.VerifyOtpViewModel
+@{
+    ViewData["Title"] = "Verify Email";
+}
+
+<h1 class="brand-title"><i class="fa-solid fa-envelope-open-text"></i> Verify Email</h1>
+<p class="brand-subtitle">We sent a 6-digit code to <strong>@Model.Email</strong></p>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-area="Identity" asp-controller="Account" asp-action="VerifyOtp" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Email" />
+    <input type="hidden" asp-for="OtpCode" />
+
+    <div class="form-group">
+        <label asp-for="OtpCode"></label>
+        <div class="otp-container">
+            @for (int i = 0; i < 6; i++)
+            {
+                <input type="text" class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" />
+            }
+        </div>
+        <span asp-validation-for="OtpCode" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="login-btn">Verify &amp; Continue</button>
+</form>
+
+<p class="footer-link">
+    <a asp-area="Identity" asp-controller="Account" asp-action="Login">Back to Sign In</a>
+</p>

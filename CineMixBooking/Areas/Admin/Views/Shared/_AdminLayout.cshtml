@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using CineMixBooking.Utility
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -22,6 +24,11 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <!-- Admin Custom CSS -->
     <link rel="stylesheet" href="~/css/admin/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/sweetalert-theme.css" asp-append-version="true" />
+    <style>
+        .profile-link { transition: color 0.2s ease, opacity 0.2s ease; }
+        .profile-link:hover { opacity: 0.85; }
+    </style>
 </head>
 <body>
     @{
@@ -76,6 +83,25 @@
                 </li>
             </ul>
 
+            @if (User.IsInRole("SuperAdmin"))
+            {
+                <div class="nav-section-label">System Management</div>
+                <ul class="nav-links">
+                    <li>
+                        <a asp-area="Admin" asp-controller="Users" asp-action="Index"
+                           class="@(currentController == "Users" ? "active" : "")">
+                            <i class="fas fa-users"></i> Users
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-area="Admin" asp-controller="AuditLogs" asp-action="Index"
+                           class="@(currentController == "AuditLogs" ? "active" : "")">
+                            <i class="fas fa-history"></i> Audit Logs
+                        </a>
+                    </li>
+                </ul>
+            }
+
             <div class="nav-section-label">Public Site</div>
             <ul class="nav-links">
                 <li>
@@ -96,10 +122,36 @@
                     <h5 class="mb-0 fw-semibold text-white">@ViewData["Title"]</h5>
                 </div>
 
-                <div>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- User Info Display -->
+                    <a asp-area="Identity" asp-controller="Account" asp-action="Profile" class="d-flex align-items-center gap-2 text-secondary text-decoration-none profile-link">
+                        <i class="fas fa-user-circle fs-5"></i>
+                        <div class="d-flex flex-column" style="font-size: 0.875rem;">
+                            <span class="fw-semibold text-white">@User.FindFirst("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname")?.Value @User.FindFirst("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname")?.Value</span>
+                            @{
+                                var userRoles = new List<string>();
+                                if (User.IsInRole(SD.SuperAdminRole)) userRoles.Add(SD.SuperAdminRole);
+                                else if (User.IsInRole(SD.AdminRole)) userRoles.Add(SD.AdminRole);
+                                else if (User.IsInRole(SD.SupervisorRole)) userRoles.Add(SD.SupervisorRole);
+                                else if (User.IsInRole(SD.EmployeeRole)) userRoles.Add(SD.EmployeeRole);
+                                var roleText = userRoles.Any() ? string.Join(", ", userRoles) : "Staff";
+                            }
+                            <span class="small text-light">@roleText</span>
+                        </div>
+                    </a>
+
+                    <!-- Live Website Button -->
                     <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn-cine btn-cine-secondary py-2 px-3">
                         <i class="fas fa-external-link-alt"></i> Live Website
                     </a>
+
+                    <!-- Logout Button -->
+                    <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-cine btn-cine-danger py-2 px-3" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
                 </div>
             </header>
 
@@ -118,18 +170,31 @@
         </div>
     </div>
 
-    @if (TempData["Success"] is string successMessage)
-    {
-        <div id="adminSuccessMessage" data-message="@successMessage" hidden></div>
-    }
-
     <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/admin/swal-helpers.js" asp-append-version="true"></script>
     <script src="~/js/admin/admin.js" asp-append-version="true"></script>
+
+    @if (TempData["ToastSuccess"] is string toastSuccess)
+    {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                showToast('success', @Html.Raw(System.Text.Json.JsonSerializer.Serialize(toastSuccess)));
+            });
+        </script>
+    }
+    @if (TempData["ToastError"] is string toastError)
+    {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                showToast('error', @Html.Raw(System.Text.Json.JsonSerializer.Serialize(toastError)));
+            });
+        </script>
+    }
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

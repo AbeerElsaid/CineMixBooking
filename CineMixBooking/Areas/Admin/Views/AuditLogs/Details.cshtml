@@ -1,0 +1,85 @@
+@using CineMixBooking.Models
+
+@model AuditLog
+
+@{
+    ViewData["Title"] = "Audit Log Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"]</h2>
+    <a href="@Url.Action("Index", "AuditLogs")" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Logs
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card bg-dark border-warning">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label text-light"><strong>Timestamp</strong></label>
+                    <p class="text-muted">@Model.Timestamp.ToString("yyyy-MM-dd HH:mm:ss") UTC</p>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>User Email</strong></label>
+                        <p class="text-light">@Model.UserEmail</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>User Role</strong></label>
+                        <p><span class="badge bg-info">@Model.UserRole</span></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Action</strong></label>
+                        <p><span class="badge bg-primary">@Model.Action</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-light"><strong>Target Entity</strong></label>
+                        <p><span class="badge bg-secondary">@Model.TargetEntity</span></p>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-light"><strong>Details</strong></label>
+                    <p class="text-light">@Model.Details</p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.UserId))
+                {
+                    <div class="mb-3">
+                        <label class="form-label text-light"><strong>User ID</strong></label>
+                        <p class="text-muted text-monospace">@Model.UserId</p>
+                    </div>
+                }
+
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Index", "AuditLogs")" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Logs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(255, 215, 0, 0.1);
+    }
+
+    .text-monospace {
+        font-family: monospace;
+        font-size: 0.9rem;
+        word-break: break-all;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.75rem;
+    }
+</style>

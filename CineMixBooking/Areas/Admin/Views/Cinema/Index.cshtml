@@ -1,3 +1,4 @@
+@using CineMixBooking.Utility
 @model IEnumerable<Cinema>
 @{
     ViewData["Title"] = "Cinemas";
@@ -15,7 +16,7 @@
             <tr>
                 <td><img class="table-thumb cinema-thumb" src="@ImagePathHelper.GetUrl(Url, "cinemas", cinema.Img)" alt="@cinema.Name" /></td>
                 <td class="fw-semibold">@cinema.Name</td><td>@cinema.Address</td><td class="description-cell">@cinema.Description</td>
-                <td><div class="d-flex gap-2"><a asp-area="Admin" asp-controller="Cinema" asp-action="Edit" asp-route-id="@cinema.Id" class="btn-cine btn-cine-secondary btn-sm">Edit</a><button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="@cinema.Name">Delete</button><form id="@formId" asp-area="Admin" asp-controller="Cinema" asp-action="Delete" asp-route-id="@cinema.Id" method="post" class="d-none">@Html.AntiForgeryToken()</form></div></td>
+                <td><div class="d-flex gap-2"><a asp-area="Admin" asp-controller="Cinema" asp-action="Edit" asp-route-id="@cinema.Id" class="btn-cine btn-cine-secondary btn-sm">Edit</a>@if (!User.IsInRole(SD.EmployeeRole)){<button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="@cinema.Name">Delete</button><form id="@formId" asp-area="Admin" asp-controller="Cinema" asp-action="Delete" asp-route-id="@cinema.Id" method="post" class="d-none">@Html.AntiForgeryToken()</form>}</div></td>
             </tr>
         }
     </tbody>

@@ -1,0 +1,200 @@
+/* Admin Audit Logs Styles */
+
+:root {
+    --dark-bg: #1a1a1a;
+    --darker-bg: #0f0f0f;
+    --card-bg: #2b2b2b;
+    --gold: #FFD700;
+    --text-light: #e0e0e0;
+    --text-muted: #a0a0a0;
+}
+
+/* Audit Logs Table Styling */
+.audit-table {
+    background-color: var(--card-bg);
+    border-collapse: collapse;
+}
+
+.audit-table thead {
+    background-color: var(--dark-bg);
+    border-bottom: 2px solid var(--gold);
+}
+
+.audit-table th {
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.audit-table td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #444;
+    color: var(--text-light);
+}
+
+.audit-table tbody tr:hover {
+    background-color: #3a3a3a;
+    transition: background-color 0.2s ease;
+}
+
+/* Badge Styling */
+.action-badge {
+    display: inline-block;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.action-badge.created {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.action-badge.deleted {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.action-badge.locked {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.action-badge.unlocked {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.action-badge.banned {
+    background-color: #6f42c1;
+    color: #fff;
+}
+
+.action-badge.edited {
+    background-color: #fd7e14;
+    color: #fff;
+}
+
+.entity-badge {
+    display: inline-block;
+    padding: 0.4rem 0.6rem;
+    background-color: #495057;
+    color: #fff;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.4rem 0.6rem;
+    background-color: #0d47a1;
+    color: #fff;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+/* Filter Card */
+.filter-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--gold);
+    border-radius: 0.5rem;
+}
+
+.filter-card-header {
+    background-color: var(--dark-bg);
+    border-bottom: 1px solid var(--gold);
+    padding: 1rem;
+}
+
+.filter-card-header h5 {
+    color: var(--text-light);
+    margin: 0;
+}
+
+.filter-card-body {
+    padding: 1.5rem;
+}
+
+/* Form Controls */
+.form-control-filter,
+.form-select-filter {
+    background-color: var(--darker-bg);
+    border: 1px solid #444;
+    color: var(--text-light);
+}
+
+.form-control-filter:focus,
+.form-select-filter:focus {
+    background-color: #3a3a3a;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    color: var(--text-light);
+}
+
+.form-label {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Timestamp Styling */
+.timestamp {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Details Text */
+.details-truncate {
+    max-width: 300px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Button Styling */
+.btn-view-details {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+    background-color: #0d47a1;
+    border: 1px solid var(--gold);
+    color: var(--text-light);
+    transition: all 0.2s ease;
+}
+
+.btn-view-details:hover {
+    background-color: #1565c0;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Alert Styling */
+.alert-no-logs {
+    background-color: #1e3a5f;
+    border-left: 4px solid var(--gold);
+    color: var(--text-light);
+    padding: 1rem;
+    border-radius: 0.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .audit-table th,
+    .audit-table td {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .details-truncate {
+        max-width: 150px;
+    }
+
+    .audit-table {
+        font-size: 0.875rem;
+    }
+}

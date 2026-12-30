@@ -1,0 +1,163 @@
+/* CineMix Admin SweetAlert2 Theme */
+:root {
+    --cine-swal-bg: rgba(20, 20, 24, 0.92);
+    --cine-swal-border: rgba(255, 255, 255, 0.08);
+    --cine-swal-text: #e4e4e7;
+    --cine-swal-muted: #a1a1aa;
+    --cine-swal-red: #e50914;
+    --cine-swal-red-glow: rgba(229, 9, 20, 0.45);
+}
+
+/* Compact modal popup */
+.swal2-popup,
+.dark-swal .swal2-popup,
+.cine-swal .swal2-popup {
+    width: 370px !important;
+    max-width: 92vw !important;
+    background: var(--cine-swal-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--cine-swal-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55) !important;
+    padding: 1.4rem 1.5rem !important;
+    color: var(--cine-swal-text) !important;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.swal2-title {
+    color: #ffffff !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    margin: 0 0 0.4rem !important;
+    padding: 0 !important;
+    line-height: 1.3 !important;
+}
+
+.swal2-html-container,
+.swal2-content {
+    color: var(--cine-swal-muted) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Smaller, sleeker icon */
+.swal2-icon {
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 auto 0.75rem !important;
+    border-width: 2px !important;
+    transform: scale(0.85);
+}
+
+.swal2-icon .swal2-icon-content {
+    font-size: 1.6rem !important;
+}
+
+/* Buttons */
+.swal2-actions {
+    margin: 1rem 0 0 !important;
+    gap: 0.6rem !important;
+}
+
+.swal2-styled {
+    border-radius: 999px !important;
+    padding: 0.5rem 1.25rem !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    box-shadow: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+.swal2-confirm {
+    background: linear-gradient(135deg, #e50914, #b00610) !important;
+    color: #fff !important;
+    border: 1px solid rgba(229, 9, 20, 0.5) !important;
+}
+
+.swal2-confirm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px var(--cine-swal-red-glow) !important;
+}
+
+.swal2-cancel {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--cine-swal-text) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.swal2-cancel:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    transform: translateY(-1px);
+}
+
+/* Toast notifications */
+.swal2-toast {
+    width: 320px !important;
+    max-width: 90vw !important;
+    background: var(--cine-swal-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--cine-swal-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+    padding: 0.7rem 0.9rem !important;
+    color: var(--cine-swal-text) !important;
+    border-left: 3px solid var(--cine-swal-red) !important;
+}
+
+.swal2-toast .swal2-title {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+.swal2-toast .swal2-html-container {
+    font-size: 0.8rem !important;
+    color: var(--cine-swal-muted) !important;
+}
+
+.swal2-toast .swal2-icon {
+    width: 22px !important;
+    height: 22px !important;
+    margin: 0 0.6rem 0 0 !important;
+    transform: none !important;
+}
+
+.swal2-toast.swal2-icon-success {
+    border-left-color: #22c55e !important;
+}
+
+.swal2-toast.swal2-icon-error {
+    border-left-color: #e50914 !important;
+}
+
+.swal2-toast.swal2-icon-warning {
+    border-left-color: #f59e0b !important;
+}
+
+.swal2-toast.swal2-icon-info {
+    border-left-color: #3b82f6 !important;
+}
+
+/* Smooth fade/slide animation */
+.swal2-show {
+    animation: cineSwalIn 0.22s ease-out !important;
+}
+
+.swal2-hide {
+    animation: cineSwalOut 0.18s ease-in !important;
+}
+
+@keyframes cineSwalIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cineSwalOut {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-6px) scale(0.96); }
+}

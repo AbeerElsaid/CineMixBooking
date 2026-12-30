@@ -1,0 +1,235 @@
+@model ApplicationUser
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@using CineMixBooking.Utility
+
+@{
+    ViewData["Title"] = "Edit User";
+    var isOwner = (bool?)ViewBag.IsOwner ?? false;
+    var currentUserId = (string?)ViewBag.CurrentUserId;
+    var isSelf = (bool?)ViewBag.IsSelf ?? (currentUserId == Model.Id);
+    var currentUser = await UserManager.GetUserAsync(User);
+    var userRoles = ViewBag.UserRoles as IList<string> ?? new List<string>();
+    var currentRole = userRoles.FirstOrDefault() ?? "Customer";
+    var roles = ViewBag.Roles as List<IdentityRole> ?? new List<IdentityRole>();
+    var canManage = !isOwner && !isSelf;
+}
+
+<link rel="stylesheet" href="~/css/admin/users.css" asp-append-version="true" />
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"] - @Model.Email</h2>
+    <a href="@Url.Action("Index", "Users")" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Users
+    </a>
+</div>
+
+@if (!string.IsNullOrEmpty(ViewBag.Message))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @ViewBag.Message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <!-- Left column: User Information -->
+    <div class="col-lg-7">
+        <div class="card bg-dark border-secondary mb-4">
+            <div class="card-header bg-dark border-secondary">
+                <h5 class="text-light mb-0">User Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post" class="needs-validation">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label text-light">Status</label>
+                        <div>
+                            @{
+                                var statusBadgeClass = GetStatusBadgeClass(Model);
+                                var statusText = GetStatusText(Model);
+                            }
+                            <span class="badge @statusBadgeClass" style="font-size: 1rem;">@statusText</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FirstName" class="form-label text-light">First Name</label>
+                        <input asp-for="FirstName" class="form-control bg-dark text-light border-secondary" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LastName" class="form-label text-light">Last Name</label>
+                        <input asp-for="LastName" class="form-control bg-dark text-light border-secondary" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label text-light">Email</label>
+                        <input asp-for="Email" type="email" class="form-control bg-dark text-light border-secondary" disabled />
+                        <small class="text-muted">Email cannot be changed</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="City" class="form-label text-light">City</label>
+                        <input asp-for="City" class="form-control bg-dark text-light border-secondary" placeholder="Enter city" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label text-light">Address</label>
+                        <input asp-for="Address" class="form-control bg-dark text-light border-secondary" placeholder="Enter address" />
+                    </div>
+
+                    @if (isOwner && currentUser?.Id != Model.Id)
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-shield-alt"></i> <strong>Owner Account Protected:</strong> This is the primary owner account and cannot be edited.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <a href="@Url.Action("Index", "Users")" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column: Role & Permissions + Account Status/Security -->
+    <div class="col-lg-5">
+        @if (canManage)
+        {
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header bg-dark border-secondary">
+                    <h5 class="text-light mb-0">Role &amp; Permissions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label text-light">Role</label>
+                        <select id="roleSelect" class="form-select bg-dark text-light border-secondary">
+                            <option value="SuperAdmin" selected="@(currentRole == "SuperAdmin")">SuperAdmin</option>
+                            <option value="Admin" selected="@(currentRole == "Admin")">Admin</option>
+                            <option value="Supervisor" selected="@(currentRole == "Supervisor")">Supervisor</option>
+                            <option value="Employee" selected="@(currentRole == "Employee")">Employee</option>
+                            <option value="Customer" selected="@(currentRole == "Customer")">Customer</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="changeUserRole('@Model.Id', document.getElementById('roleSelect').value)">
+                        <i class="fas fa-user-shield"></i> Update Role
+                    </button>
+                </div>
+            </div>
+
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header bg-dark border-secondary">
+                    <h5 class="text-light mb-0">Account Status / Security</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label text-light">Lock / Ban User</label>
+                        <div class="btn-group d-flex gap-2 flex-wrap" role="group">
+                            <button type="button" class="btn btn-warning" onclick="lockUserTemporarily('@Model.Id', 1)">
+                                <i class="fas fa-clock"></i> Lock 1 Day
+                            </button>
+                            <button type="button" class="btn btn-warning" onclick="lockUserTemporarily('@Model.Id', 7)">
+                                <i class="fas fa-clock"></i> Lock 7 Days
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="banUserPermanently('@Model.Id')">
+                                <i class="fas fa-ban"></i> Ban Permanently
+                            </button>
+                        </div>
+                    </div>
+
+                    @if (Model.LockoutEnd > DateTimeOffset.UtcNow)
+                    {
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-success" onclick="unlockUser('@Model.Id')">
+                                <i class="fas fa-unlock"></i> Unlock User
+                            </button>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label text-light">Delete User</label>
+                        <button type="button" class="btn btn-danger" onclick="confirmDeleteUser('@Model.Id', '@Model.Email')">
+                            <i class="fas fa-trash"></i> Delete User
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header bg-dark border-secondary">
+                    <h5 class="text-light mb-0">Role &amp; Permissions</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-0">
+                        @if (isOwner)
+                        {
+                            <span>The primary owner account is protected and cannot be modified.</span>
+                        }
+                        else
+                        {
+                            <span>You cannot manage your own account here.</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@functions {
+    private string GetStatusBadgeClass(ApplicationUser user)
+    {
+        if (user.IsOwner)
+            return "bg-warning text-dark";
+
+        if (user.LockoutEnd == null)
+            return "bg-success";
+
+        if (user.LockoutEnd > DateTimeOffset.UtcNow)
+        {
+            if (user.LockoutEnd.Value.Year > DateTimeOffset.UtcNow.AddYears(50).Year)
+                return "bg-danger";
+            return "bg-warning text-dark";
+        }
+
+        return "bg-success";
+    }
+
+    private string GetStatusText(ApplicationUser user)
+    {
+        if (user.IsOwner)
+            return "Owner";
+
+        if (user.LockoutEnd == null)
+            return "Active";
+
+        if (user.LockoutEnd > DateTimeOffset.UtcNow)
+        {
+            if (user.LockoutEnd.Value.Year > DateTimeOffset.UtcNow.AddYears(50).Year)
+                return "Permanently Banned";
+            return "Temporarily Locked";
+        }
+
+        return "Active";
+    }
+}
+
+@section Scripts {
+    <script src="~/js/admin/users.js" asp-append-version="true"></script>
+}

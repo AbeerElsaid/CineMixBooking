@@ -1,3 +1,4 @@
+@using CineMixBooking.Utility
 @model IEnumerable<Movie>
 @{
     ViewData["Title"] = "Movies";
@@ -27,10 +28,13 @@
                         <td>
                             <div class="d-flex gap-2">
                                 <a asp-area="Admin" asp-controller="Movie" asp-action="Edit" asp-route-id="@movie.Id" class="btn-cine btn-cine-secondary btn-sm" aria-label="Edit @movie.Name">Edit</a>
-                                <button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="@movie.Name">Delete</button>
-                                <form id="@formId" asp-area="Admin" asp-controller="Movie" asp-action="Delete" asp-route-id="@movie.Id" method="post" class="d-none">
-                                    @Html.AntiForgeryToken()
-                                </form>
+                                @if (!User.IsInRole(SD.EmployeeRole))
+                                {
+                                    <button type="button" class="btn-cine btn-cine-danger btn-sm" data-delete-form="@formId" data-delete-name="@movie.Name">Delete</button>
+                                    <form id="@formId" asp-area="Admin" asp-controller="Movie" asp-action="Delete" asp-route-id="@movie.Id" method="post" class="d-none">
+                                        @Html.AntiForgeryToken()
+                                    </form>
+                                }
                             </div>
                         </td>
                     </tr>
